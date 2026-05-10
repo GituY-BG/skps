@@ -1,0 +1,464 @@
+  Local URL: http://localhost:8501
+  Network URL: http://98.142.245.85:8501
+
+
+============================================================
+DATA PREPROCESSING
+============================================================
+Original dataset shape: (65723, 40)
+
+[1/4] Separating features and target...
+   ? Target column: 'Label'
+
+[2/4] Cleaning numeric features...
+   ? Processing 39 numeric columns
+   ? Replaced 1 infinity values with NaN
+   ? Filled 3 missing values with median/0
+   ? Data cleaning completed
+
+[3/4] Encoding labels...
+   ? Encoded 34 classes
+
+[4/4] Scaling features...
+   ? Features scaled using RobustScaler
+
+============================================================
+PREPROCESSING SUMMARY
+============================================================
+Original shape:        (65723, 40)
+After preprocessing:   (65723, 39)
+Features:              39
+Samples:               65,723
+Classes:               34
+============================================================
+
+
+============================================================
+TRAINING BASELINE MODELS
+Balancing Method: SMOTETomek (SMOTE + Tomek Links)
+============================================================
+
+============================================================
+Training RandomForest baseline with SMOTETomek...
+============================================================
+Running 5-fold Cross-Validation with SMOTETomek...
+CV Scores per fold: ['0.5888', '0.5749', '0.5976', '0.5828', '0.6038']
+Training on full training set...
+Evaluating on test set...
+
+RandomForest Baseline Results:
+  CV F1-Score:    0.5896 (±0.0103)
+  Test Accuracy:  0.7342
+  Test Precision: 0.5887
+  Test Recall:    0.5781
+  Test F1-Score:  0.5780
+  Cohen's Kappa:  0.7103 ?
+  MCC:            0.7104 ?
+  ? Kappa Interpretation: Substantial agreement
+
+============================================================
+Training LightGBM baseline with SMOTETomek...
+============================================================
+Running 5-fold Cross-Validation with SMOTETomek...
+CV Scores per fold: ['0.0996', '0.5913', '0.5908', '0.5936', '0.6231']
+Training on full training set...
+Evaluating on test set...
+
+LightGBM Baseline Results:
+  CV F1-Score:    0.4997 (±0.2004)
+  Test Accuracy:  0.2920
+  Test Precision: 0.1223
+  Test Recall:    0.1710
+  Test F1-Score:  0.1185
+  Cohen's Kappa:  0.2390 ?
+  MCC:            0.2750 ?
+  ? Kappa Interpretation: Fair agreement
+
+============================================================
+BASELINE TRAINING COMPLETED
+============================================================
+
+[I 2025-11-08 14:53:58,161] A new study created in memory with name: RandomForest_tuning
+[I 2025-11-08 15:21:01,400] Trial 0 finished with value: 0.5919144964829062 and parameters: {'n_estimators': 272, 'max_depth': 26, 'min_samp
+les_split': 14, 'min_samples_leaf': 9, 'max_features': 'log2'}. Best is trial 0 with value: 0.5919144964829062.
+[I 2025-11-08 15:42:58,795] Trial 1 finished with value: 0.4746866523113667 and parameters: {'n_estimators': 123, 'max_depth': 5, 'min_sampl
+es_split': 10, 'min_samples_leaf': 3, 'max_features': 'sqrt'}. Best is trial 0 with value: 0.5919144964829062.
+[I 2025-11-08 16:06:15,356] Trial 2 finished with value: 0.4748147662229896 and parameters: {'n_estimators': 296, 'max_depth': 5, 'min_sampl
+es_split': 4, 'min_samples_leaf': 5, 'max_features': 'log2'}. Best is trial 0 with value: 0.5919144964829062.
+[I 2025-11-08 16:33:01,088] Trial 3 finished with value: 0.5965859953113253 and parameters: {'n_estimators': 222, 'max_depth': 24, 'min_samp
+les_split': 3, 'min_samples_leaf': 2, 'max_features': 'sqrt'}. Best is trial 3 with value: 0.5965859953113253.
+[I 2025-11-08 16:57:23,084] Trial 4 finished with value: 0.5878698772856146 and parameters: {'n_estimators': 169, 'max_depth': 14, 'min_samp
+les_split': 15, 'min_samples_leaf': 3, 'max_features': 'sqrt'}. Best is trial 3 with value: 0.5965859953113253.
+[I 2025-11-08 17:20:14,851] Trial 5 finished with value: 0.586439019842047 and parameters: {'n_estimators': 109, 'max_depth': 14, 'min_sampl
+es_split': 9, 'min_samples_leaf': 4, 'max_features': 'log2'}. Best is trial 3 with value: 0.5965859953113253.
+[I 2025-11-08 17:47:40,551] Trial 6 finished with value: 0.592696875876159 and parameters: {'n_estimators': 253, 'max_depth': 28, 'min_sampl
+es_split': 8, 'min_samples_leaf': 10, 'max_features': 'sqrt'}. Best is trial 3 with value: 0.5965859953113253.
+[I 2025-11-08 18:09:51,160] Trial 7 pruned.
+[I 2025-11-08 18:34:08,061] Trial 8 finished with value: 0.5932417227779848 and parameters: {'n_estimators': 159, 'max_depth': 17, 'min_samples_split': 15, 'min_samples_leaf': 10, 'ma
+x_features': 'sqrt'}. Best is trial 3 with value: 0.5965859953113253.
+[I 2025-11-08 18:59:09,266] Trial 9 finished with value: 0.5970693801688224 and parameters: {'n_estimators': 152, 'max_depth': 26, 'min_samples_split': 10, 'min_samples_leaf': 2, 'max
+_features': 'sqrt'}. Best is trial 9 with value: 0.5970693801688224.
+[I 2025-11-08 19:25:29,779] Trial 10 finished with value: 0.5971429812201939 and parameters: {'n_estimators': 202, 'max_depth': 21, 'min_samples_split': 20, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 10 with value: 0.5971429812201939.
+[I 2025-11-08 19:52:11,632] Trial 11 finished with value: 0.5987334653277994 and parameters: {'n_estimators': 199, 'max_depth': 22, 'min_samples_split': 18, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-08 20:18:44,152] Trial 12 finished with value: 0.5971429812201939 and parameters: {'n_estimators': 202, 'max_depth': 21, 'min_samples_split': 20, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-08 20:45:31,787] Trial 13 finished with value: 0.5976686201013882 and parameters: {'n_estimators': 222, 'max_depth': 21, 'min_samples_split': 19, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-08 21:12:37,284] Trial 14 finished with value: 0.5937567523743339 and parameters: {'n_estimators': 229, 'max_depth': 30, 'min_samples_split': 17, 'min_samples_leaf': 7, 'ma
+x_features': 'sqrt'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-08 21:39:37,951] Trial 15 finished with value: 0.5968762431967105 and parameters: {'n_estimators': 236, 'max_depth': 19, 'min_samples_split': 18, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-08 22:04:45,955] Trial 16 finished with value: 0.5861193142930996 and parameters: {'n_estimators': 206, 'max_depth': 14, 'min_samples_split': 13, 'min_samples_leaf': 4, 'ma
+x_features': 'sqrt'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-08 22:28:35,944] Trial 17 pruned.
+[I 2025-11-08 22:53:28,530] Trial 18 finished with value: 0.5976454973312724 and parameters: {'n_estimators': 183, 'max_depth': 22, 'min_samples_split': 6, 'min_samples_leaf': 2, 'max
+_features': 'log2'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-08 23:20:25,943] Trial 19 finished with value: 0.5937432982768934 and parameters: {'n_estimators': 260, 'max_depth': 17, 'min_samples_split': 18, 'min_samples_leaf': 3, 'ma
+x_features': 'sqrt'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-08 23:47:37,437] Trial 20 finished with value: 0.5966251153981251 and parameters: {'n_estimators': 242, 'max_depth': 24, 'min_samples_split': 20, 'min_samples_leaf': 5, 'ma
+x_features': 'sqrt'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 00:12:38,431] Trial 21 finished with value: 0.5974675629990802 and parameters: {'n_estimators': 182, 'max_depth': 22, 'min_samples_split': 6, 'min_samples_leaf': 2, 'max
+_features': 'log2'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 00:38:30,600] Trial 22 finished with value: 0.5933427698579079 and parameters: {'n_estimators': 222, 'max_depth': 19, 'min_samples_split': 7, 'min_samples_leaf': 1, 'max
+_features': 'log2'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 01:03:34,763] Trial 23 pruned.
+[I 2025-11-09 01:29:06,053] Trial 24 finished with value: 0.5928901188100462 and parameters: {'n_estimators': 211, 'max_depth': 26, 'min_samples_split': 12, 'min_samples_leaf': 1, 'ma
+x_features': 'log2'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 01:52:38,857] Trial 25 finished with value: 0.5974994796150543 and parameters: {'n_estimators': 135, 'max_depth': 20, 'min_samples_split': 2, 'min_samples_leaf': 3, 'max
+_features': 'log2'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 02:17:03,781] Trial 26 pruned.
+[I 2025-11-09 02:42:21,516] Trial 27 finished with value: 0.5950784633592644 and parameters: {'n_estimators': 168, 'max_depth': 24, 'min_samples_split': 18, 'min_samples_leaf': 2, 'ma
+x_features': 'sqrt'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 03:08:10,261] Trial 28 finished with value: 0.5972732847117743 and parameters: {'n_estimators': 217, 'max_depth': 28, 'min_samples_split': 19, 'min_samples_leaf': 1, 'ma
+x_features': 'log2'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 03:34:40,809] Trial 29 pruned.
+[I 2025-11-09 03:59:47,271] Trial 30 pruned.
+[I 2025-11-09 04:22:41,866] Trial 31 pruned.
+[I 2025-11-09 04:46:30,768] Trial 32 pruned.
+[I 2025-11-09 05:10:22,161] Trial 33 finished with value: 0.5961328847626867 and parameters: {'n_estimators': 129, 'max_depth': 25, 'min_samples_split': 5, 'min_samples_leaf': 2, 'max
+_features': 'log2'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 05:33:48,774] Trial 34 finished with value: 0.5930459147746886 and parameters: {'n_estimators': 115, 'max_depth': 21, 'min_samples_split': 3, 'min_samples_leaf': 4, 'max
+_features': 'log2'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 05:58:23,111] Trial 35 pruned.
+[I 2025-11-09 06:23:17,159] Trial 36 finished with value: 0.5945935386640124 and parameters: {'n_estimators': 190, 'max_depth': 23, 'min_samples_split': 7, 'min_samples_leaf': 3, 'max
+_features': 'log2'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 06:47:34,443] Trial 37 finished with value: 0.5918211195412468 and parameters: {'n_estimators': 159, 'max_depth': 16, 'min_samples_split': 9, 'min_samples_leaf': 2, 'max
+_features': 'sqrt'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 07:11:53,214] Trial 38 pruned.
+[I 2025-11-09 07:37:12,013] Trial 39 finished with value: 0.5960158764743495 and parameters: {'n_estimators': 195, 'max_depth': 22, 'min_samples_split': 16, 'min_samples_leaf': 3, 'ma
+x_features': 'log2'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 08:01:42,602] Trial 40 finished with value: 0.5969047163950524 and parameters: {'n_estimators': 146, 'max_depth': 20, 'min_samples_split': 8, 'min_samples_leaf': 4, 'max
+_features': 'sqrt'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 08:26:31,770] Trial 41 finished with value: 0.5969258778926315 and parameters: {'n_estimators': 181, 'max_depth': 23, 'min_samples_split': 6, 'min_samples_leaf': 2, 'max
+_features': 'log2'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 08:51:58,424] Trial 42 finished with value: 0.5974169653452115 and parameters: {'n_estimators': 213, 'max_depth': 22, 'min_samples_split': 6, 'min_samples_leaf': 2, 'max
+_features': 'log2'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 09:16:58,945] Trial 43 pruned.
+[I 2025-11-09 09:41:22,738] Trial 44 finished with value: 0.5968020951709682 and parameters: {'n_estimators': 165, 'max_depth': 20, 'min_samples_split': 3, 'min_samples_leaf': 2, 'max
+_features': 'log2'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 10:07:22,645] Trial 45 finished with value: 0.5976060695123181 and parameters: {'n_estimators': 232, 'max_depth': 18, 'min_samples_split': 11, 'min_samples_leaf': 1, 'ma
+x_features': 'log2'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 10:33:13,222] Trial 46 finished with value: 0.5915356321668243 and parameters: {'n_estimators': 231, 'max_depth': 15, 'min_samples_split': 11, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 10:57:37,239] Trial 47 pruned.
+[I 2025-11-09 11:23:59,789] Trial 48 finished with value: 0.5978553469031558 and parameters: {'n_estimators': 226, 'max_depth': 18, 'min_samples_split': 14, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 11:50:56,627] Trial 49 finished with value: 0.5973059563555729 and parameters: {'n_estimators': 264, 'max_depth': 18, 'min_samples_split': 14, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 12:16:55,573] Trial 50 finished with value: 0.5924735831770865 and parameters: {'n_estimators': 225, 'max_depth': 17, 'min_samples_split': 16, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 12:44:03,621] Trial 51 finished with value: 0.5965353113712226 and parameters: {'n_estimators': 245, 'max_depth': 19, 'min_samples_split': 12, 'min_samples_leaf': 3, 'ma
+x_features': 'sqrt'}. Best is trial 11 with value: 0.5987334653277994.
+[I 2025-11-09 13:10:04,588] Trial 52 finished with value: 0.5994860572770249 and parameters: {'n_estimators': 206, 'max_depth': 20, 'min_samples_split': 19, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 52 with value: 0.5994860572770249.
+[I 2025-11-09 13:35:42,689] Trial 53 finished with value: 0.5960516692032076 and parameters: {'n_estimators': 202, 'max_depth': 18, 'min_samples_split': 19, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 52 with value: 0.5994860572770249.
+[I 2025-11-09 14:01:50,532] Trial 54 finished with value: 0.5961347768934618 and parameters: {'n_estimators': 209, 'max_depth': 21, 'min_samples_split': 17, 'min_samples_leaf': 6, 'ma
+x_features': 'sqrt'}. Best is trial 52 with value: 0.5994860572770249.
+[I 2025-11-09 14:28:01,694] Trial 55 finished with value: 0.5990944909216243 and parameters: {'n_estimators': 220, 'max_depth': 18, 'min_samples_split': 18, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 52 with value: 0.5994860572770249.
+[I 2025-11-09 14:51:09,314] Trial 56 pruned.
+[I 2025-11-09 15:17:06,085] Trial 57 finished with value: 0.5953481359465227 and parameters: {'n_estimators': 219, 'max_depth': 16, 'min_samples_split': 18, 'min_samples_leaf': 2, 'ma
+x_features': 'sqrt'}. Best is trial 52 with value: 0.5994860572770249.
+[I 2025-11-09 15:42:15,795] Trial 58 finished with value: 0.5842869644292874 and parameters: {'n_estimators': 224, 'max_depth': 13, 'min_samples_split': 15, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 52 with value: 0.5994860572770249.
+[I 2025-11-09 16:07:45,052] Trial 59 finished with value: 0.5914014864166794 and parameters: {'n_estimators': 214, 'max_depth': 15, 'min_samples_split': 17, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 52 with value: 0.5994860572770249.
+[I 2025-11-09 16:34:00,536] Trial 60 pruned.
+[I 2025-11-09 17:01:06,252] Trial 61 finished with value: 0.596865979940023 and parameters: {'n_estimators': 247, 'max_depth': 19, 'min_samples_split': 18, 'min_samples_leaf': 1, 'max
+_features': 'sqrt'}. Best is trial 52 with value: 0.5994860572770249.
+[I 2025-11-09 17:27:22,680] Trial 62 finished with value: 0.5952215095923232 and parameters: {'n_estimators': 230, 'max_depth': 17, 'min_samples_split': 20, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 52 with value: 0.5994860572770249.
+[I 2025-11-09 17:53:39,450] Trial 63 finished with value: 0.5955583363385342 and parameters: {'n_estimators': 235, 'max_depth': 18, 'min_samples_split': 15, 'min_samples_leaf': 2, 'ma
+x_features': 'sqrt'}. Best is trial 52 with value: 0.5994860572770249.
+[I 2025-11-09 18:20:20,231] Trial 64 finished with value: 0.5953105766510484 and parameters: {'n_estimators': 218, 'max_depth': 23, 'min_samples_split': 17, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 52 with value: 0.5994860572770249.
+[I 2025-11-09 18:46:12,579] Trial 65 finished with value: 0.5977165279573693 and parameters: {'n_estimators': 196, 'max_depth': 20, 'min_samples_split': 19, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 52 with value: 0.5994860572770249.
+[I 2025-11-09 19:11:52,327] Trial 66 finished with value: 0.6007344789617372 and parameters: {'n_estimators': 194, 'max_depth': 20, 'min_samples_split': 19, 'min_samples_leaf': 2, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-09 19:37:26,436] Trial 67 finished with value: 0.5994806115629212 and parameters: {'n_estimators': 197, 'max_depth': 20, 'min_samples_split': 19, 'min_samples_leaf': 2, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-09 20:02:58,363] Trial 68 pruned.
+[I 2025-11-09 20:28:02,682] Trial 69 finished with value: 0.5983417270031473 and parameters: {'n_estimators': 175, 'max_depth': 19, 'min_samples_split': 19, 'min_samples_leaf': 2, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-09 20:53:25,186] Trial 70 finished with value: 0.5930391256101377 and parameters: {'n_estimators': 188, 'max_depth': 19, 'min_samples_split': 18, 'min_samples_leaf': 3, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-09 21:18:36,650] Trial 71 finished with value: 0.5995940915067314 and parameters: {'n_estimators': 176, 'max_depth': 20, 'min_samples_split': 19, 'min_samples_leaf': 2, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-09 21:43:29,639] Trial 72 finished with value: 0.5961795516669826 and parameters: {'n_estimators': 176, 'max_depth': 17, 'min_samples_split': 19, 'min_samples_leaf': 2, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-09 22:08:59,533] Trial 73 finished with value: 0.5975767364610811 and parameters: {'n_estimators': 172, 'max_depth': 21, 'min_samples_split': 18, 'min_samples_leaf': 2, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-09 22:33:49,714] Trial 74 finished with value: 0.596287132835367 and parameters: {'n_estimators': 160, 'max_depth': 19, 'min_samples_split': 20, 'min_samples_leaf': 2, 'max
+_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-09 22:58:49,743] Trial 75 finished with value: 0.5928618512906716 and parameters: {'n_estimators': 186, 'max_depth': 15, 'min_samples_split': 17, 'min_samples_leaf': 3, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-09 23:25:11,517] Trial 76 finished with value: 0.5977999532888901 and parameters: {'n_estimators': 208, 'max_depth': 21, 'min_samples_split': 16, 'min_samples_leaf': 2, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-09 23:51:05,482] Trial 77 finished with value: 0.5941020000021012 and parameters: {'n_estimators': 201, 'max_depth': 20, 'min_samples_split': 19, 'min_samples_leaf': 7, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-10 00:16:20,787] Trial 78 finished with value: 0.597480285510961 and parameters: {'n_estimators': 168, 'max_depth': 22, 'min_samples_split': 18, 'min_samples_leaf': 1, 'max
+_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-10 00:40:59,358] Trial 79 finished with value: 0.5970314346575992 and parameters: {'n_estimators': 152, 'max_depth': 24, 'min_samples_split': 20, 'min_samples_leaf': 3, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-10 01:05:34,553] Trial 80 finished with value: 0.5945139502623381 and parameters: {'n_estimators': 177, 'max_depth': 16, 'min_samples_split': 18, 'min_samples_leaf': 2, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-10 01:31:47,238] Trial 81 finished with value: 0.5967400270665794 and parameters: {'n_estimators': 209, 'max_depth': 21, 'min_samples_split': 16, 'min_samples_leaf': 2, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-10 01:57:28,052] Trial 82 finished with value: 0.5974649169741533 and parameters: {'n_estimators': 206, 'max_depth': 19, 'min_samples_split': 19, 'min_samples_leaf': 2, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-10 02:22:44,638] Trial 83 finished with value: 0.5986359485210855 and parameters: {'n_estimators': 186, 'max_depth': 20, 'min_samples_split': 17, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-10 02:48:07,522] Trial 84 finished with value: 0.5983785060663783 and parameters: {'n_estimators': 191, 'max_depth': 20, 'min_samples_split': 17, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-10 03:13:44,691] Trial 85 pruned.
+[I 2025-11-10 03:39:18,483] Trial 86 finished with value: 0.5981243608663764 and parameters: {'n_estimators': 192, 'max_depth': 22, 'min_samples_split': 19, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-10 04:03:56,799] Trial 87 finished with value: 0.5963928859850791 and parameters: {'n_estimators': 163, 'max_depth': 20, 'min_samples_split': 18, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-10 04:29:29,398] Trial 88 finished with value: 0.5964508380390734 and parameters: {'n_estimators': 201, 'max_depth': 19, 'min_samples_split': 20, 'min_samples_leaf': 2, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-10 04:54:48,235] Trial 89 finished with value: 0.59701669814642 and parameters: {'n_estimators': 190, 'max_depth': 20, 'min_samples_split': 17, 'min_samples_leaf': 4, 'max_
+features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-10 05:19:56,870] Trial 90 finished with value: 0.5981879196172701 and parameters: {'n_estimators': 173, 'max_depth': 21, 'min_samples_split': 19, 'min_samples_leaf': 3, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-10 05:45:03,941] Trial 91 finished with value: 0.5981879196172701 and parameters: {'n_estimators': 173, 'max_depth': 21, 'min_samples_split': 19, 'min_samples_leaf': 3, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-10 06:10:39,777] Trial 92 finished with value: 0.5970258122372172 and parameters: {'n_estimators': 182, 'max_depth': 22, 'min_samples_split': 18, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-10 06:35:24,177] Trial 93 finished with value: 0.5976726612250948 and parameters: {'n_estimators': 153, 'max_depth': 19, 'min_samples_split': 20, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-10 07:01:02,868] Trial 94 finished with value: 0.5986784521094181 and parameters: {'n_estimators': 179, 'max_depth': 23, 'min_samples_split': 19, 'min_samples_leaf': 2, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-10 07:27:08,142] Trial 95 finished with value: 0.5969600197487859 and parameters: {'n_estimators': 197, 'max_depth': 23, 'min_samples_split': 18, 'min_samples_leaf': 2, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-10 07:55:53,997] Trial 96 pruned.
+[I 2025-11-10 08:21:26,421] Trial 97 finished with value: 0.5971110291099493 and parameters: {'n_estimators': 185, 'max_depth': 18, 'min_samples_split': 19, 'min_samples_leaf': 1, 'ma
+x_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-10 08:47:54,128] Trial 98 pruned.
+[I 2025-11-10 09:13:38,043] Trial 99 finished with value: 0.5929764016952803 and parameters: {'n_estimators': 180, 'max_depth': 22, 'min_samples_split': 20, 'min_samples_leaf': 10, 'm
+ax_features': 'sqrt'}. Best is trial 66 with value: 0.6007344789617372.
+[I 2025-11-10 09:13:38,061] A new study created in memory with name: LightGBM_tuning
+[I 2025-11-10 09:39:01,043] Trial 0 finished with value: 0.5963674252668626 and parameters: {'n_estimators': 241, 'max_depth': 10, 'learning_rate': 0.09876482366576592, 'subsample': 0
+.6259596925055265, 'colsample_bytree': 0.7372057213841776, 'reg_alpha': 8.662198563303601, 'reg_lambda': 6.509093224695608, 'num_leaves': 17, 'min_child_samples': 59}. Best is trial 0
+ with value: 0.5963674252668626.
+[I 2025-11-10 10:04:25,049] Trial 1 finished with value: 0.595723382181149 and parameters: {'n_estimators': 241, 'max_depth': 13, 'learning_rate': 0.08645475215924259, 'subsample': 0.
+8490337287359913, 'colsample_bytree': 0.7957096323085612, 'reg_alpha': 6.962659201619534, 'reg_lambda': 0.9274932230192667, 'num_leaves': 22, 'min_child_samples': 5}. Best is trial 0
+with value: 0.5963674252668626.
+[I 2025-11-10 10:28:35,509] Trial 2 finished with value: 0.5877645141718018 and parameters: {'n_estimators': 153, 'max_depth': 34, 'learning_rate': 0.2656660419345886, 'subsample': 0.
+8072141463170919, 'colsample_bytree': 0.7619809482362909, 'reg_alpha': 1.2424821059766833, 'reg_lambda': 8.150603945548763, 'num_leaves': 42, 'min_child_samples': 78}. Best is trial 0
+ with value: 0.5963674252668626.
+[I 2025-11-10 10:53:00,706] Trial 3 finished with value: 0.5985651339381234 and parameters: {'n_estimators': 219, 'max_depth': 3, 'learning_rate': 0.06616522316785108, 'subsample': 0.
+6896986286556058, 'colsample_bytree': 0.8550850838992454, 'reg_alpha': 7.002250978534236, 'reg_lambda': 8.952055138599022, 'num_leaves': 75, 'min_child_samples': 48}. Best is trial 3
+with value: 0.5985651339381234.
+[I 2025-11-10 11:17:20,062] Trial 4 finished with value: 0.5816220634498687 and parameters: {'n_estimators': 169, 'max_depth': 41, 'learning_rate': 0.2973475357117081, 'subsample': 0.
+9503640740865971, 'colsample_bytree': 0.9573341083488032, 'reg_alpha': 2.382499154866214, 'reg_lambda': 4.743984531235039, 'num_leaves': 80, 'min_child_samples': 50}. Best is trial 3
+with value: 0.5985651339381234.
+[I 2025-11-10 11:41:37,667] Trial 5 finished with value: 0.5968681783504662 and parameters: {'n_estimators': 166, 'max_depth': 20, 'learning_rate': 0.08399678847821189, 'subsample': 0
+.9569449297369634, 'colsample_bytree': 0.6958251472435133, 'reg_alpha': 4.326155928041521, 'reg_lambda': 0.817887370505127, 'num_leaves': 20, 'min_child_samples': 42}. Best is trial 3
+ with value: 0.5985651339381234.
+[I 2025-11-10 12:07:34,884] Trial 6 pruned.
+[I 2025-11-10 12:33:15,607] Trial 7 finished with value: 0.5955672004856591 and parameters: {'n_estimators': 248, 'max_depth': 17, 'learning_rate': 0.08864129077209647, 'subsample': 0
+.6536782559332038, 'colsample_bytree': 0.7144908771729299, 'reg_alpha': 9.840009536765645, 'reg_lambda': 2.0040697136493724, 'num_leaves': 33, 'min_child_samples': 18}. Best is trial
+3 with value: 0.5985651339381234.
+[I 2025-11-10 13:00:10,040] Trial 8 finished with value: 0.6007765302994112 and parameters: {'n_estimators': 261, 'max_depth': 22, 'learning_rate': 0.04187640938702147, 'subsample': 0
+.9718021447896119, 'colsample_bytree': 0.9666670159364404, 'reg_alpha': 2.341624502090548, 'reg_lambda': 7.7691598078514765, 'num_leaves': 41, 'min_child_samples': 71}. Best is trial
+8 with value: 0.6007765302994112.
+[I 2025-11-10 13:26:22,888] Trial 9 finished with value: 0.6007011270457265 and parameters: {'n_estimators': 202, 'max_depth': 35, 'learning_rate': 0.036421704544553214, 'subsample':
+0.6255542243813351, 'colsample_bytree': 0.7535098838222348, 'reg_alpha': 3.1181004724770025, 'reg_lambda': 5.337992357157867, 'num_leaves': 71, 'min_child_samples': 31}. Best is trial
+ 8 with value: 0.6007765302994112.
+[I 2025-11-10 13:53:40,269] Trial 10 finished with value: 0.5983861301194645 and parameters: {'n_estimators': 285, 'max_depth': 50, 'learning_rate': 0.011948118186986302, 'subsample':
+ 0.9976857829261436, 'colsample_bytree': 0.9924799496446637, 'reg_alpha': 0.1056555150341909, 'reg_lambda': 9.725227177146657, 'num_leaves': 55, 'min_child_samples': 100}. Best is tri
+al 8 with value: 0.6007765302994112.
+[I 2025-11-10 14:18:16,874] Trial 11 finished with value: 0.5957758943201334 and parameters: {'n_estimators': 113, 'max_depth': 29, 'learning_rate': 0.025558274292733815, 'subsample':
+ 0.8738442562135705, 'colsample_bytree': 0.6022750269121553, 'reg_alpha': 3.103295693957111, 'reg_lambda': 6.679779315105682, 'num_leaves': 95, 'min_child_samples': 28}. Best is trial
+ 8 with value: 0.6007765302994112.
+[I 2025-11-10 14:46:20,752] Trial 12 finished with value: 0.59917533343236 and parameters: {'n_estimators': 292, 'max_depth': 36, 'learning_rate': 0.030144684088861933, 'subsample': 0
+.7228408399617775, 'colsample_bytree': 0.90035089174783, 'reg_alpha': 3.401548106266986, 'reg_lambda': 7.098537938606544, 'num_leaves': 60, 'min_child_samples': 75}. Best is trial 8 w
+ith value: 0.6007765302994112.
+[I 2025-11-10 15:12:25,756] Trial 13 finished with value: 0.6008321455408894 and parameters: {'n_estimators': 200, 'max_depth': 26, 'learning_rate': 0.028776165440010132, 'subsample':
+ 0.6060755051851885, 'colsample_bytree': 0.6380945684649331, 'reg_alpha': 1.462393758293085, 'reg_lambda': 5.029840098321801, 'num_leaves': 50, 'min_child_samples': 69}. Best is trial
+ 13 with value: 0.6008321455408894.
+[I 2025-11-10 15:38:02,439] Trial 14 finished with value: 0.6004446408750526 and parameters: {'n_estimators': 190, 'max_depth': 26, 'learning_rate': 0.017582210574632114, 'subsample':
+ 0.885225380196051, 'colsample_bytree': 0.6042921851978356, 'reg_alpha': 1.4615656295511794, 'reg_lambda': 3.8043958443973986, 'num_leaves': 46, 'min_child_samples': 73}. Best is tria
+l 13 with value: 0.6008321455408894.
+[I 2025-11-10 16:05:36,796] Trial 15 finished with value: 0.5980683936734816 and parameters: {'n_estimators': 268, 'max_depth': 25, 'learning_rate': 0.044756442577244024, 'subsample':
+ 0.7827417425205849, 'colsample_bytree': 0.6677942663841605, 'reg_alpha': 0.28000037016568724, 'reg_lambda': 7.499380285449627, 'num_leaves': 40, 'min_child_samples': 93}. Best is tri
+al 13 with value: 0.6008321455408894.
+[I 2025-11-10 16:29:59,032] Trial 16 finished with value: 0.5979343217911691 and parameters: {'n_estimators': 133, 'max_depth': 22, 'learning_rate': 0.0205447164947233, 'subsample': 0
+.9200091401420015, 'colsample_bytree': 0.9111545157283196, 'reg_alpha': 5.0159400828033975, 'reg_lambda': 5.602206700955168, 'num_leaves': 56, 'min_child_samples': 63}. Best is trial
+13 with value: 0.6008321455408894.
+[I 2025-11-10 16:56:49,710] Trial 17 finished with value: 0.5975822047555754 and parameters: {'n_estimators': 217, 'max_depth': 30, 'learning_rate': 0.010357721851792451, 'subsample':
+ 0.7988457875652162, 'colsample_bytree': 0.6634989230507753, 'reg_alpha': 1.8992757942123581, 'reg_lambda': 3.269064277659151, 'num_leaves': 66, 'min_child_samples': 85}. Best is tria
+l 13 with value: 0.6008321455408894.
+[I 2025-11-10 17:21:54,948] Trial 18 finished with value: 0.5966531498293476 and parameters: {'n_estimators': 187, 'max_depth': 42, 'learning_rate': 0.1457450002186653, 'subsample': 0
+.6740511584109932, 'colsample_bytree': 0.8558200948856367, 'reg_alpha': 4.282000671956947, 'reg_lambda': 8.17269896142297, 'num_leaves': 47, 'min_child_samples': 63}. Best is trial 13
+ with value: 0.6008321455408894.
+[I 2025-11-10 17:49:15,189] Trial 19 finished with value: 0.5997157476123876 and parameters: {'n_estimators': 270, 'max_depth': 10, 'learning_rate': 0.04196039937146125, 'subsample':
+0.834196715633376, 'colsample_bytree': 0.9417906731772652, 'reg_alpha': 0.8271769076395072, 'reg_lambda': 6.17617588257562, 'num_leaves': 34, 'min_child_samples': 86}. Best is trial 1
+3 with value: 0.6008321455408894.
+[I 2025-11-10 18:13:59,687] Trial 20 pruned.
+[I 2025-11-10 18:40:35,116] Trial 21 finished with value: 0.6009903980710483 and parameters: {'n_estimators': 205, 'max_depth': 33, 'learning_rate': 0.03413852532884168, 'subsample':
+0.6034680452220285, 'colsample_bytree': 0.6508172985135416, 'reg_alpha': 3.509223843537323, 'reg_lambda': 5.4062737401111844, 'num_leaves': 78, 'min_child_samples': 35}. Best is trial
+ 21 with value: 0.6009903980710483.
+[I 2025-11-10 19:06:54,299] Trial 22 finished with value: 0.5950079313329326 and parameters: {'n_estimators': 210, 'max_depth': 24, 'learning_rate': 0.053615606200058306, 'subsample':
+ 0.734291514005617, 'colsample_bytree': 0.6542057096535494, 'reg_alpha': 3.9384388853265864, 'reg_lambda': 2.8072991734746133, 'num_leaves': 87, 'min_child_samples': 39}. Best is tria
+l 21 with value: 0.6009903980710483.
+[I 2025-11-10 19:32:36,386] Trial 23 finished with value: 0.5972544594018618 and parameters: {'n_estimators': 187, 'max_depth': 31, 'learning_rate': 0.026223143723077484, 'subsample':
+ 0.704958970533138, 'colsample_bytree': 0.6431409144973441, 'reg_alpha': 5.983952298738078, 'reg_lambda': 5.571782559266446, 'num_leaves': 63, 'min_child_samples': 65}. Best is trial
+21 with value: 0.6009903980710483.
+[I 2025-11-10 19:59:19,495] Trial 24 finished with value: 0.6004304405533342 and parameters: {'n_estimators': 232, 'max_depth': 39, 'learning_rate': 0.03165775983443293, 'subsample':
+0.6545175509533967, 'colsample_bytree': 0.6258033435892738, 'reg_alpha': 2.2172814130278624, 'reg_lambda': 4.452146870222998, 'num_leaves': 49, 'min_child_samples': 71}. Best is trial
+ 21 with value: 0.6009903980710483.
+[I 2025-11-10 20:28:28,903] Trial 25 finished with value: 0.5990625200279298 and parameters: {'n_estimators': 265, 'max_depth': 45, 'learning_rate': 0.0551493832606438, 'subsample': 0
+.6163207126578449, 'colsample_bytree': 0.6885514328337827, 'reg_alpha': 0.935453515747767, 'reg_lambda': 7.894029150182871, 'num_leaves': 84, 'min_child_samples': 19}. Best is trial 2
+1 with value: 0.6009903980710483.
+[I 2025-11-10 20:53:55,264] Trial 26 finished with value: 0.5998158486501877 and parameters: {'n_estimators': 167, 'max_depth': 15, 'learning_rate': 0.022414806930196377, 'subsample':
+ 0.7659454646768048, 'colsample_bytree': 0.7818931247337556, 'reg_alpha': 2.919849474712359, 'reg_lambda': 9.288817339374816, 'num_leaves': 100, 'min_child_samples': 81}. Best is tria
+l 21 with value: 0.6009903980710483.
+[I 2025-11-10 21:18:29,673] Trial 27 pruned.
+[I 2025-11-10 21:45:24,058] Trial 28 pruned.
+[I 2025-11-10 22:12:06,708] Trial 29 pruned.
+[I 2025-11-10 22:35:54,334] Trial 30 finished with value: 0.599729012017262 and parameters: {'n_estimators': 101, 'max_depth': 23, 'learning_rate': 0.055408006166731374, 'subsample':
+0.6371593264028134, 'colsample_bytree': 0.9904265808131192, 'reg_alpha': 0.7200950208789187, 'reg_lambda': 1.8292811888674567, 'num_leaves': 27, 'min_child_samples': 56}. Best is tria
+l 21 with value: 0.6009903980710483.
+[I 2025-11-10 23:02:40,337] Trial 31 pruned.
+[I 2025-11-10 23:29:19,762] Trial 32 finished with value: 0.6014133838568646 and parameters: {'n_estimators': 199, 'max_depth': 34, 'learning_rate': 0.032421011940310086, 'subsample':
+ 0.6301970586784931, 'colsample_bytree': 0.6291787961687887, 'reg_alpha': 1.6424606757648188, 'reg_lambda': 4.937372903340209, 'num_leaves': 69, 'min_child_samples': 16}. Best is tria
+l 32 with value: 0.6014133838568646.
+[I 2025-11-10 23:55:56,331] Trial 33 finished with value: 0.5988745898426373 and parameters: {'n_estimators': 198, 'max_depth': 27, 'learning_rate': 0.03067052967607872, 'subsample':
+0.6839392734654886, 'colsample_bytree': 0.6300642909188832, 'reg_alpha': 1.7330029938737144, 'reg_lambda': 4.169053678312868, 'num_leaves': 69, 'min_child_samples': 6}. Best is trial
+32 with value: 0.6014133838568646.
+[I 2025-11-11 00:21:55,254] Trial 34 finished with value: 0.5991130315000659 and parameters: {'n_estimators': 175, 'max_depth': 20, 'learning_rate': 0.0466751595227877, 'subsample': 0
+.6319198245251966, 'colsample_bytree': 0.6792054268593624, 'reg_alpha': 1.2392639468773856, 'reg_lambda': 4.920137986254613, 'num_leaves': 78, 'min_child_samples': 13}. Best is trial
+32 with value: 0.6014133838568646.
+[I 2025-11-11 00:48:56,382] Trial 35 pruned.
+[I 2025-11-11 01:13:42,517] Trial 36 finished with value: 0.5988913617728133 and parameters: {'n_estimators': 150, 'max_depth': 44, 'learning_rate': 0.020513095254589858, 'subsample':
+ 0.7059325211681737, 'colsample_bytree': 0.7314541397253577, 'reg_alpha': 7.8565428514244005, 'reg_lambda': 6.1107535289526, 'num_leaves': 75, 'min_child_samples': 21}. Best is trial
+32 with value: 0.6014133838568646.
+[I 2025-11-11 01:38:49,002] Trial 37 finished with value: 0.6033756524203845 and parameters: {'n_estimators': 177, 'max_depth': 13, 'learning_rate': 0.06975130112354924, 'subsample':
+0.6740386983596849, 'colsample_bytree': 0.8154556264917309, 'reg_alpha': 4.175863493355609, 'reg_lambda': 7.591222906086732, 'num_leaves': 41, 'min_child_samples': 45}. Best is trial
+37 with value: 0.6033756524203845.
+[I 2025-11-11 02:03:25,704] Trial 38 pruned.
+[I 2025-11-11 02:28:17,425] Trial 39 pruned.
+[I 2025-11-11 02:53:03,415] Trial 40 pruned.
+[I 2025-11-11 03:18:38,576] Trial 41 pruned.
+[I 2025-11-11 03:43:47,472] Trial 42 finished with value: 0.6009861390974731 and parameters: {'n_estimators': 181, 'max_depth': 20, 'learning_rate': 0.07215492750994366, 'subsample':
+0.9604651054710218, 'colsample_bytree': 0.86549285390416, 'reg_alpha': 2.341016470123658, 'reg_lambda': 6.68765461908048, 'num_leaves': 28, 'min_child_samples': 35}. Best is trial 37
+with value: 0.6033756524203845.
+[I 2025-11-11 04:08:35,276] Trial 43 pruned.
+[I 2025-11-11 04:32:53,480] Trial 44 pruned.
+[I 2025-11-11 04:57:29,450] Trial 45 finished with value: 0.6019168772084874 and parameters: {'n_estimators': 160, 'max_depth': 20, 'learning_rate': 0.06529315918430614, 'subsample':
+0.6176350553676377, 'colsample_bytree': 0.7898063723667583, 'reg_alpha': 2.7595869057553344, 'reg_lambda': 5.886556107255487, 'num_leaves': 31, 'min_child_samples': 47}. Best is trial
+ 37 with value: 0.6033756524203845.
+[I 2025-11-11 05:21:06,004] Trial 46 pruned.
+[I 2025-11-11 05:45:31,350] Trial 47 finished with value: 0.6007356065285399 and parameters: {'n_estimators': 159, 'max_depth': 20, 'learning_rate': 0.0639720411299259, 'subsample': 0
+.647677474059188, 'colsample_bytree': 0.9234322161114088, 'reg_alpha': 3.400931191511866, 'reg_lambda': 7.264308988592223, 'num_leaves': 32, 'min_child_samples': 38}. Best is trial 37
+ with value: 0.6033756524203845.
+[I 2025-11-11 06:10:33,318] Trial 48 pruned.
+[I 2025-11-11 06:35:02,500] Trial 49 pruned.
+[I 2025-11-11 06:59:11,885] Trial 50 pruned.
+[I 2025-11-11 07:24:57,904] Trial 51 finished with value: 0.6001590171393966 and parameters: {'n_estimators': 207, 'max_depth': 26, 'learning_rate': 0.034391193333283, 'subsample': 0.
+622167279239211, 'colsample_bytree': 0.7084611916380859, 'reg_alpha': 1.4213427877241438, 'reg_lambda': 4.862225794981404, 'num_leaves': 44, 'min_child_samples': 34}. Best is trial 37
+ with value: 0.6033756524203845.
+[I 2025-11-11 07:48:32,331] Trial 52 pruned.
+[I 2025-11-11 08:14:36,942] Trial 53 pruned.
+[I 2025-11-11 08:40:26,770] Trial 54 finished with value: 0.6023843360625468 and parameters: {'n_estimators': 219, 'max_depth': 24, 'learning_rate': 0.028709058455031963, 'subsample':
+ 0.977430412872265, 'colsample_bytree': 0.7438167466863961, 'reg_alpha': 1.6135953545058486, 'reg_lambda': 6.918490912567933, 'num_leaves': 31, 'min_child_samples': 50}. Best is trial
+ 37 with value: 0.6033756524203845.
+[I 2025-11-11 09:06:46,135] Trial 55 pruned.
+[I 2025-11-11 09:32:01,693] Trial 56 finished with value: 0.6024527934494971 and parameters: {'n_estimators': 193, 'max_depth': 24, 'learning_rate': 0.038991797819805045, 'subsample':
+ 0.9830814187890546, 'colsample_bytree': 0.8071283593578218, 'reg_alpha': 4.128245716364367, 'reg_lambda': 6.975541271251169, 'num_leaves': 31, 'min_child_samples': 46}. Best is trial
+ 37 with value: 0.6033756524203845.
+[I 2025-11-11 09:57:41,764] Trial 57 pruned.
+[I 2025-11-11 10:23:28,696] Trial 58 pruned.
+[I 2025-11-11 10:48:16,844] Trial 59 pruned.
+[I 2025-11-11 11:14:36,459] Trial 60 finished with value: 0.6020651540885362 and parameters: {'n_estimators': 240, 'max_depth': 24, 'learning_rate': 0.028269089110040797, 'subsample':
+ 0.9781580572156271, 'colsample_bytree': 0.7516913711707384, 'reg_alpha': 3.7213975969216175, 'reg_lambda': 9.953457620924734, 'num_leaves': 34, 'min_child_samples': 42}. Best is tria
+l 37 with value: 0.6033756524203845.
+[I 2025-11-11 11:41:16,242] Trial 61 finished with value: 0.6016837012341198 and parameters: {'n_estimators': 246, 'max_depth': 24, 'learning_rate': 0.02829736403862926, 'subsample':
+0.9834936986011316, 'colsample_bytree': 0.7477369391856311, 'reg_alpha': 3.837638345130319, 'reg_lambda': 9.489031610797998, 'num_leaves': 34, 'min_child_samples': 42}. Best is trial
+37 with value: 0.6033756524203845.
+[I 2025-11-11 12:07:45,052] Trial 62 pruned.
+[I 2025-11-11 12:34:22,319] Trial 63 pruned.
+[I 2025-11-11 13:00:57,041] Trial 64 finished with value: 0.6022523510435511 and parameters: {'n_estimators': 240, 'max_depth': 25, 'learning_rate': 0.01777841395913471, 'subsample':
+0.9417143136423201, 'colsample_bytree': 0.71927906638761, 'reg_alpha': 4.782292870631203, 'reg_lambda': 9.206700977512728, 'num_leaves': 35, 'min_child_samples': 56}. Best is trial 37
+ with value: 0.6033756524203845.
+[I 2025-11-11 13:28:27,113] Trial 65 pruned.
+[I 2025-11-11 13:55:25,917] Trial 66 finished with value: 0.6028260186443642 and parameters: {'n_estimators': 255, 'max_depth': 22, 'learning_rate': 0.018025746197935066, 'subsample':
+ 0.9404552015520494, 'colsample_bytree': 0.7565108844998379, 'reg_alpha': 3.961428374572605, 'reg_lambda': 9.726013191452905, 'num_leaves': 31, 'min_child_samples': 52}. Best is trial
+ 37 with value: 0.6033756524203845.
+[I 2025-11-11 14:22:47,044] Trial 67 pruned.
+[I 2025-11-11 14:49:30,948] Trial 68 pruned.
+[I 2025-11-11 15:15:31,736] Trial 69 pruned.
+[I 2025-11-11 15:40:59,357] Trial 70 pruned.
+[I 2025-11-11 16:07:27,639] Trial 71 finished with value: 0.6023397911092149 and parameters: {'n_estimators': 244, 'max_depth': 23, 'learning_rate': 0.01843203785009606, 'subsample':
+0.9858970903766517, 'colsample_bytree': 0.7474255109367712, 'reg_alpha': 3.6827376614017933, 'reg_lambda': 9.40346430962363, 'num_leaves': 34, 'min_child_samples': 45}. Best is trial
+37 with value: 0.6033756524203845.
+[I 2025-11-11 16:33:53,390] Trial 72 pruned.
+[I 2025-11-11 17:00:49,767] Trial 73 pruned.
+[I 2025-11-11 17:26:35,425] Trial 74 pruned.
+[I 2025-11-11 17:53:08,878] Trial 75 pruned.
+[I 2025-11-11 18:19:58,011] Trial 76 pruned.
+[I 2025-11-11 18:46:00,137] Trial 77 pruned.
+[I 2025-11-11 19:13:26,586] Trial 78 finished with value: 0.6003663092296214 and parameters: {'n_estimators': 294, 'max_depth': 28, 'learning_rate': 0.03854981803277634, 'subsample':
+0.9925191773289698, 'colsample_bytree': 0.7553366013720274, 'reg_alpha': 6.309300165771019, 'reg_lambda': 8.721721034889246, 'num_leaves': 38, 'min_child_samples': 55}. Best is trial
+37 with value: 0.6033756524203845.
+[I 2025-11-11 19:38:46,118] Trial 79 pruned.
+[I 2025-11-11 20:05:00,387] Trial 80 pruned.
+[I 2025-11-11 20:31:56,365] Trial 81 finished with value: 0.6013944603029472 and parameters: {'n_estimators': 263, 'max_depth': 23, 'learning_rate': 0.028667695155775046, 'subsample':
+ 0.9811282068338957, 'colsample_bytree': 0.7446489553466803, 'reg_alpha': 3.8299064776793963, 'reg_lambda': 9.578130292142884, 'num_leaves': 34, 'min_child_samples': 43}. Best is tria
+l 37 with value: 0.6033756524203845.
+[I 2025-11-11 20:58:20,113] Trial 82 finished with value: 0.6007702517852036 and parameters: {'n_estimators': 243, 'max_depth': 25, 'learning_rate': 0.021530842133465632, 'subsample':
+ 0.9434133099185822, 'colsample_bytree': 0.7560929698419359, 'reg_alpha': 4.039618393225605, 'reg_lambda': 9.677720564510427, 'num_leaves': 29, 'min_child_samples': 47}. Best is trial
+ 37 with value: 0.6033756524203845.
+[I 2025-11-11 21:25:02,876] Trial 83 pruned.
+[I 2025-11-11 21:52:08,458] Trial 84 finished with value: 0.6024710384675398 and parameters: {'n_estimators': 257, 'max_depth': 27, 'learning_rate': 0.027478148291634794, 'subsample':
+ 0.9991007001802985, 'colsample_bytree': 0.7833616294501241, 'reg_alpha': 4.941821956430436, 'reg_lambda': 9.980795626766366, 'num_leaves': 45, 'min_child_samples': 32}. Best is trial
+ 37 with value: 0.6033756524203845.
+[I 2025-11-11 22:19:41,622] Trial 85 pruned.
+[I 2025-11-11 22:47:11,266] Trial 86 pruned.
+[I 2025-11-11 23:12:03,515] Trial 87 pruned.
+[I 2025-11-11 23:38:15,142] Trial 88 pruned.
+[I 2025-11-12 00:03:05,714] Trial 89 pruned.
+[I 2025-11-12 00:27:23,477] Trial 90 pruned.
+[I 2025-11-12 00:53:55,451] Trial 91 finished with value: 0.6024219287667683 and parameters: {'n_estimators': 254, 'max_depth': 19, 'learning_rate': 0.032081226072864406, 'subsample':
+ 0.9790557290847567, 'colsample_bytree': 0.751515417867536, 'reg_alpha': 4.565517972717384, 'reg_lambda': 9.515541286583588, 'num_leaves': 33, 'min_child_samples': 32}. Best is trial
+37 with value: 0.6033756524203845.
+[I 2025-11-12 01:20:42,422] Trial 92 pruned.
+[I 2025-11-12 01:47:29,220] Trial 93 pruned.
+[I 2025-11-12 02:14:38,608] Trial 94 finished with value: 0.602796963342067 and parameters: {'n_estimators': 287, 'max_depth': 22, 'learning_rate': 0.023945958317229996, 'subsample':
+0.9474379009694425, 'colsample_bytree': 0.828477870976085, 'reg_alpha': 4.0637577879361535, 'reg_lambda': 9.439632950519057, 'num_leaves': 33, 'min_child_samples': 26}. Best is trial
+37 with value: 0.6033756524203845.
+[I 2025-11-12 02:41:56,839] Trial 95 pruned.
+[I 2025-11-12 03:08:12,471] Trial 96 finished with value: 0.6008739318450453 and parameters: {'n_estimators': 256, 'max_depth': 22, 'learning_rate': 0.021635725858661668, 'subsample':
+ 0.9182834261374925, 'colsample_bytree': 0.7176023872949107, 'reg_alpha': 4.5971273813749205, 'reg_lambda': 9.974542437362636, 'num_leaves': 27, 'min_child_samples': 27}. Best is tria
+l 37 with value: 0.6033756524203845.
+[I 2025-11-12 03:34:35,164] Trial 97 pruned.
+[I 2025-11-12 04:00:36,661] Trial 98 pruned.
+[I 2025-11-12 04:26:25,694] Trial 99 finished with value: 0.6046395618412876 and parameters: {'n_estimators': 226, 'max_depth': 25, 'learning_rate': 0.03090162686870247, 'subsample':
+0.9896915095160558, 'colsample_bytree': 0.7697824647756482, 'reg_alpha': 5.0160140588734565, 'reg_lambda': 9.38037460422457, 'num_leaves': 33, 'min_child_samples': 33}. Best is trial
+99 with value: 0.6046395618412876.
